@@ -62,7 +62,7 @@ export default function SiteHeader() {
     pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}${hidden ? " is-hidden" : ""}`}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${hidden ? " is-hidden" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap">
         <nav className="nav" aria-label="Navigasi utama">
           <Link href="/" className="brand" aria-label={`${site.name} ${site.year}, beranda`}>
@@ -115,12 +115,12 @@ export default function SiteHeader() {
         {nav.map((item) => (
           <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
             {item.label}
-            <span className="mono">0{nav.indexOf(item) + 1}</span>
+            <span className="mono" aria-hidden="true">→</span>
           </Link>
         ))}
         <Link href="/links" onClick={() => setOpen(false)}>
           Tautan resmi
-          <span className="mono">IG / TikTok</span>
+          <span className="mono" aria-hidden="true">IG / TikTok</span>
         </Link>
         <Link href="/sponsor" className="btn btn--primary" onClick={() => setOpen(false)}>
           Halaman sponsor

@@ -160,7 +160,10 @@ export const getBeritaBySlug = (slug: string) =>
       .eq("slug", slug)
       .eq("tampil", true)
       .maybeSingle();
-    if (error) return null;
+    if (error) {
+      const seed = beritaSeed.map((b) => seedToBerita(b)).find((b) => b.slug === slug);
+      return seed ?? null;
+    }
     const seed = beritaSeed.map((b) => seedToBerita(b)).find((b) => b.slug === slug);
     return (data as Berita) ?? seed ?? null;
   }, null);

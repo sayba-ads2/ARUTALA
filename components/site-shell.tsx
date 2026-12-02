@@ -6,6 +6,7 @@ import ScrollManager from "@/components/scroll-manager";
 import RevealDriver from "@/components/reveal-driver";
 import Gestures from "@/components/gestures";
 import ClickSpark from "@/components/bits/click-spark";
+import CursorGlow from "@/components/bits/cursor-glow";
 
 /**
  * Kerangka halaman publik: navbar kapsul, footer, dan seluruh lapisan
@@ -20,6 +21,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         Lompat ke konten utama
       </a>
       <SiteAmbience />
+      <CursorGlow />
       <ScrollManager />
       <RevealDriver />
       <Gestures />

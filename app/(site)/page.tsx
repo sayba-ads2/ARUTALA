@@ -2,22 +2,28 @@ import Link from "next/link";
 import TenunBand from "@/components/tenun-band";
 import ProgramList from "@/components/program-list";
 import FundingPanel from "@/components/funding-panel";
-import Ticker from "@/components/ticker";
 import CountUp from "@/components/bits/count-up";
 import SplitText from "@/components/bits/split-text";
-import ShinyText from "@/components/bits/shiny-text";
+import BlurText from "@/components/bits/blur-text";
+import DecryptText from "@/components/bits/decrypt-text";
+import RotatingText from "@/components/bits/rotating-text";
+import Marquee from "@/components/bits/marquee";
+import BorderBeam from "@/components/bits/border-beam";
+import Magnet from "@/components/bits/magnet";
 import SpotlightCard from "@/components/bits/spotlight-card";
 import StarBorder from "@/components/bits/star-border";
 import GoogleMapsEmbed from "@/components/bits/google-maps-embed";
 import Reveal from "@/components/reveal";
 import MagneticLink from "@/components/magnetic-link";
 import { NewsCard } from "@/components/news";
-import BetangBackdrop from "@/components/betang-backdrop";
+import HeroStage from "@/components/hero-stage";
 import { programs, site, tiers } from "@/lib/content";
 import { listSponsors, listBerita } from "@/lib/repo";
 import { compactRupiah, formatDate } from "@/lib/format";
 
 export const revalidate = 300;
+
+const programWords = ["pemetaan digital desa", "edukasi lingkungan", "penghijauan", "pengolahan air"];
 
 export default async function Home() {
   const sponsors = await listSponsors();
@@ -29,28 +35,39 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <BetangBackdrop />
+        <HeroStage />
 
         <div className="wrap hero__inner">
           <div className="hero__top">
-            <span><ShinyText text="PMKM ARUTALA 2027" /></span>
+            <span>
+              <i className="dot" aria-hidden="true" />
+              <DecryptText text="PMKM ARUTALA 2027" />
+            </span>
             <span>{site.coords.dms}</span>
             <span>{site.dates.label}</span>
           </div>
 
-          <h1 className="hero__name" data-reveal>
-            ARUTALA
-          </h1>
-          <p className="hero__tagline">
-            <SplitText text="Menjejak bakti, menjaga lestari." />
-          </p>
+          <div>
+            <div className="hero__name-mask">
+              <h1 className="hero__name">ARUTALA</h1>
+            </div>
+            <p className="hero__tagline">
+              <SplitText text="Menjejak bakti, menjaga lestari." />
+            </p>
+          </div>
 
           <div className="hero__grid">
-            <p className="hero__desc">
-              <strong>38 mahasiswa Teknik Lingkungan Universitas Tanjungpura</strong> bekerja selama 15 hari di
-              Dusun Sungai Utik, Desa Batu Lintang, Kapuas Hulu. Empat program: pemetaan digital desa, edukasi
-              lingkungan, penghijauan, dan penyediaan alat pengolahan air.
-            </p>
+            <div>
+              <p className="hero__desc">
+                <strong>38 mahasiswa Teknik Lingkungan Universitas Tanjungpura</strong> bekerja selama 15 hari di
+                Dusun Sungai Utik, Desa Batu Lintang, Kapuas Hulu. Empat program: pemetaan digital desa, edukasi
+                lingkungan, penghijauan, dan penyediaan alat pengolahan air.
+              </p>
+              <p className="hero__note">
+                <span className="mono">Fokus</span>
+                <RotatingText words={programWords} />
+              </p>
+            </div>
 
             <dl className="hero__data">
               <div>
@@ -79,34 +96,59 @@ export default async function Home() {
           </div>
 
           <div className="hero__actions">
-            <StarBorder className="rb-star-c" speed={4.5}>
-              <Link className="btn btn--primary" href="/sponsor#paket">
-                Lihat paket sponsor
+            <Magnet strength={0.18}>
+              <StarBorder className="rb-star-c" speed={4.5}>
+                <Link className="btn btn--primary" href="/sponsor#paket">
+                  Lihat paket sponsor
+                </Link>
+              </StarBorder>
+            </Magnet>
+            <Magnet strength={0.14}>
+              <Link className="btn btn--on-dark" href="/dokumentasi">
+                Dokumentasi lapangan
               </Link>
-            </StarBorder>
-            <Link className="btn btn--on-dark" href="/dokumentasi">
-              Dokumentasi lapangan
-            </Link>
-            <Link className="btn btn--on-dark" href="/program">
-              Empat program kerja
-            </Link>
+            </Magnet>
+            <Magnet strength={0.14}>
+              <Link className="btn btn--on-dark" href="/program">
+                Empat program kerja
+              </Link>
+            </Magnet>
           </div>
+        </div>
+
+        <div className="hero__scroll" aria-hidden="true">
+          <span>Gulir</span>
+          <i />
         </div>
         <TenunBand variant="dark" />
       </section>
 
-      <Ticker
-        items={[
-          { strong: "Pendaftaran mitra", label: "empat tingkat dukungan dibuka sampai keberangkatan", href: "/sponsor" },
-          { strong: "Kabar terbaru", label: latest[0]?.judul ?? "ruang kabar redaksi humas", href: "/berita" },
-          { strong: "Logbook", label: "15 hari dijadwalkan, foto menyusul dari lapangan", href: "/dokumentasi" },
-          { strong: "Rumah Betang", label: "ruang temu akhir ekspedisi, di Dusun Sungai Utik", href: "/berita/rumah-betang-temu-akhir" },
-        ]}
-      />
+      <div className="marquee-band">
+        <Marquee duration={46}>
+          {[
+            { strong: "Pendaftaran mitra", label: "empat tingkat dukungan dibuka sampai keberangkatan", href: "/sponsor" },
+            { strong: "Kabar terbaru", label: latest[0]?.judul ?? "ruang kabar redaksi humas", href: "/berita" },
+            { strong: "Logbook", label: "15 hari dijadwalkan, foto menyusul dari lapangan", href: "/dokumentasi" },
+            { strong: "Rumah Betang", label: "ruang temu akhir ekspedisi, di Dusun Sungai Utik", href: "/berita/rumah-betang-temu-akhir" },
+          ].map((it) => (
+            <Link className="marquee-band__item" href={it.href} key={it.strong}>
+              <strong>{it.strong}</strong> <span>{it.label}</span>
+            </Link>
+          ))}
+        </Marquee>
+      </div>
 
-      <section className="section--tight">
+      <section className="section section--tight">
         <div className="wrap">
-          <div className="stats">
+          <div data-reveal className="manifesto">
+            <p className="eyebrow">Ringkasan ekspedisi</p>
+            <BlurText
+              as="h2"
+              className="section-title"
+              text="Empat kerja lapangan, satu arah: ruang dan air desa yang terurus."
+            />
+          </div>
+          <div className="stats" data-reveal>
             <div className="stat">
               <b><CountUp to={38} pad={2} /></b>
               <span>Mahasiswa peserta</span>
@@ -133,7 +175,7 @@ export default async function Home() {
             <div data-reveal>
               <p className="eyebrow">Lokasi kegiatan</p>
               <h2 className="section-title" id="lokasi-judul">
-                Hulu Kapuas, di jalan menuju Betung Kerihun.
+                Hulu Kapuas, di jalan menuju <em>Betung Kerihun.</em>
               </h2>
               <div className="prose" style={{ marginTop: "1.5rem" }}>
                 <p>
@@ -151,7 +193,7 @@ export default async function Home() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gap: "1.25rem" }}>
+            <div data-reveal style={{ display: "grid", gap: "1.25rem" }}>
               <GoogleMapsEmbed
                 lat={site.coords.lat}
                 lng={site.coords.lng}
@@ -164,15 +206,13 @@ export default async function Home() {
         </div>
       </section>
 
-      
-
       <section className="section section--paper2" aria-labelledby="program-judul">
         <div className="wrap">
           <div className="section-head">
             <div data-reveal>
               <p className="eyebrow">Program kerja</p>
               <h2 className="section-title" id="program-judul">
-                Empat program, satu arah: desa yang mandiri.
+                Empat program, satu arah: <em>desa yang mandiri.</em>
               </h2>
             </div>
             <p className="lede" data-reveal>
@@ -183,7 +223,7 @@ export default async function Home() {
 
           <ProgramList programs={programs.slice(0, 4)} compact />
 
-          <div style={{ marginTop: "1.75rem" }}>
+          <div style={{ marginTop: "1.75rem" }} data-reveal>
             <Link className="textlink" href="/program">
               Rincian lengkap dan jadwal 15 hari
             </Link>
@@ -202,59 +242,66 @@ export default async function Home() {
 
       <section className="section" aria-labelledby="paket-judul">
         <div className="wrap">
-          <div className="split">
-            <div data-reveal>
+          <div className="section-head" data-reveal>
+            <div>
               <p className="eyebrow">Kemitraan</p>
               <h2 className="section-title" id="paket-judul">
-                Empat tingkat dukungan, satu aturan tata letak yang adil.
+                Empat tingkat dukungan, satu aturan <em>tata letak yang adil.</em>
               </h2>
-              <p className="lede" style={{ marginTop: "1.25rem" }}>
-                Posisi dan ukuran logo ditentukan oleh akumulasi nominal dukungan. Sponsor terbesar mendapat slot
-                terbesar pada rompi panitia, sisanya berurutan dari kiri atas ke kanan bawah.
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: ".75rem", marginTop: "1.75rem" }}>
-                <Link className="btn btn--primary" href="/sponsor#paket">
-                  Baca paket dan fasilitas
-                </Link>
-                <Link className="btn btn--ghost" href="/sponsor#adopsi">
-                  Adopsi pos kebutuhan
-                </Link>
-              </div>
             </div>
+            <p className="lede">
+              Posisi dan ukuran logo ditentukan oleh akumulasi nominal dukungan. Sponsor terbesar mendapat slot
+              terbesar pada rompi panitia, sisanya berurutan dari kiri atas ke kanan bawah.
+            </p>
+          </div>
 
-            <div className="tier-list" data-reveal data-parallax="0.04">
-              {tiers.map((t) => (
-                <div className={`tier tier--${t.name.toLowerCase().replace(/\s+/g, "-")}`} key={t.name}>
-                  <div>
-                    <span className="tier__name">
-                      <i className="tier__dot" aria-hidden="true" />
-                      {t.name}
-                    </span>
-                    <span className="tier__range">{t.range}</span>
-                  </div>
-                  <p className="tier__fac">{t.facilities.slice(0, 4).join(", ")}.</p>
-                  <span className="tier__count">{t.facilities.length} fasilitas</span>
+          <div className="tier-list" data-reveal>
+            {tiers.map((t) => (
+              <div className={`tier tier--${t.name.toLowerCase().replace(/\s+/g, "-")}`} key={t.name}>
+                <div>
+                  <span className="tier__name">
+                    <i className="tier__dot" aria-hidden="true" />
+                    {t.name}
+                  </span>
+                  <span className="tier__range">{t.range}</span>
                 </div>
-              ))}
-            </div>
+                <p className="tier__fac">{t.facilities.slice(0, 4).join(", ")}.</p>
+                <span className="tier__count">{t.facilities.length} fasilitas</span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: ".75rem", marginTop: "1.75rem" }} data-reveal>
+            <Magnet strength={0.16}>
+              <Link className="btn btn--primary" href="/sponsor#paket">
+                Baca paket dan fasilitas
+              </Link>
+            </Magnet>
+            <Link className="btn btn--ghost" href="/sponsor#adopsi">
+              Adopsi pos kebutuhan
+            </Link>
           </div>
 
           {top.length > 0 && (
-            <div style={{ marginTop: "3rem" }}>
-              <p className="eyebrow">Pendukung teratas</p>
+            <div style={{ marginTop: "3.4rem" }}>
+              <p className="eyebrow" data-reveal>Pendukung teratas</p>
               <div className="card-grid">
                 {top.map((s, i) => (
-                  <div className="card" key={s.id}>
-                    <p className="mono small muted" style={{ margin: 0 }}>
-                      Peringkat {i + 1}
-                    </p>
-                    <p className="display" style={{ fontSize: "1.35rem", margin: ".35rem 0" }}>
-                      {s.tampilkan_nama ? s.nama_sponsor : "Sahabat Lestari"}
-                    </p>
-                    <p className="mono small" style={{ margin: 0 }}>
-                      {compactRupiah(s.nominal_akumulasi)}
-                    </p>
-                  </div>
+                  <Reveal key={s.id} delay={i * 90}>
+                    <BorderBeam duration={9}>
+                      <div className="card">
+                        <p className="mono small muted" style={{ margin: 0 }}>
+                          Peringkat {i + 1}
+                        </p>
+                        <p className="display" style={{ fontSize: "1.35rem", margin: ".35rem 0" }}>
+                          {s.tampilkan_nama ? s.nama_sponsor : "Sahabat Lestari"}
+                        </p>
+                        <p className="mono small" style={{ margin: 0 }}>
+                          {compactRupiah(s.nominal_akumulasi)}
+                        </p>
+                      </div>
+                    </BorderBeam>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -268,7 +315,7 @@ export default async function Home() {
             <div data-reveal>
               <p className="eyebrow">Dokumentasi</p>
               <h2 className="section-title" id="dok-judul">
-                Arsip lapangan dibuka setelah ekspedisi.
+                Arsip lapangan dibuka <em>setelah ekspedisi.</em>
               </h2>
               <p className="lede" style={{ marginTop: "1.25rem" }}>
                 Foto dan catatan harian diunggah selama 7 sampai 21 Januari 2027, saat sinyal lapangan
@@ -302,7 +349,9 @@ export default async function Home() {
           <div className="section-head">
             <div data-reveal>
               <p className="eyebrow">Ruang kabar</p>
-              <h2 className="section-title" id="berita-judul">Kabar dari panitia, langsung dari sumbernya.</h2>
+              <h2 className="section-title" id="berita-judul">
+                Kabar dari panitia, <em>langsung dari sumbernya.</em>
+              </h2>
             </div>
             <p className="lede" data-reveal>
               Ditulis Divisi Humas: persiapan, catatan lapangan, dan kemitraan. Berita baru dari panel
@@ -334,19 +383,20 @@ export default async function Home() {
         <div className="wrap">
           <div data-reveal style={{ maxWidth: "60ch", marginBottom: "2rem" }}>
             <p className="eyebrow">Satu ekosistem</p>
-            <h2 className="section-title" id="ekosistem-judul">Enam ruang yang saling menghidupi program.</h2>
+            <h2 className="section-title" id="ekosistem-judul">
+              Enam ruang yang <em>saling menghidupi program.</em>
+            </h2>
           </div>
           <div className="eco-grid">
             {[
-              { no: "01", t: "Program", p: "Empat kerja nyata dengan indikator yang bisa diperiksa.", d: "Rundown 15 hari, divisi, dan luaran terukur.", h: "/program" },
-              { no: "02", t: "Kemitraan", p: "Tingkatan sponsor adil: logo, fasilitas, dan slot rompi.", d: "Matriks fasilitas dan papan peringkat mitra.", h: "/sponsor" },
-              { no: "03", t: "Berita", p: "Kabar resmi tertulis, bukan berantai dari grup tak jelas.", d: "Kategori Kabar hingga Pasca, dikelola Humas.", h: "/berita" },
-              { no: "04", t: "Dokumentasi", p: "Logbook harian dan bukti foto sebelum–sesudah.", d: "Sinkron dengan status pekerjaan lapangan.", h: "/dokumentasi" },
-              { no: "05", t: "Tautan & Sosial", p: "Semu kanal resmi dalam satu daftar terpelihara.", d: "Instagram, TikTok, WhatsApp, dan proposal.", h: "/links" },
-              { no: "06", t: "Tentang", p: "Anggaran terbuka dan susunan panitia penuh.", d: "Semua angka dari proposal resmi.", h: "/tentang" },
+              { t: "Program", p: "Empat kerja nyata dengan indikator yang bisa diperiksa.", d: "Rundown 15 hari, divisi, dan luaran terukur.", h: "/program" },
+              { t: "Kemitraan", p: "Tingkatan sponsor adil: logo, fasilitas, dan slot rompi.", d: "Matriks fasilitas dan papan peringkat mitra.", h: "/sponsor" },
+              { t: "Berita", p: "Kabar resmi tertulis, bukan berantai dari grup tak jelas.", d: "Kategori Kabar hingga Pasca, dikelola Humas.", h: "/berita" },
+              { t: "Dokumentasi", p: "Logbook harian dan bukti foto sebelum-sesudah.", d: "Sinkron dengan status pekerjaan lapangan.", h: "/dokumentasi" },
+              { t: "Tautan & Sosial", p: "Semua kanal resmi dalam satu daftar terpelihara.", d: "Instagram, TikTok, WhatsApp, dan proposal.", h: "/links" },
+              { t: "Tentang", p: "Anggaran terbuka dan susunan panitia penuh.", d: "Semua angka dari proposal resmi.", h: "/tentang" },
             ].map((c) => (
-              <Link key={c.no} href={c.h} className="eco-card" data-tilt>
-                <span className="eco-card__no">{c.no} · ARUTALA</span>
+              <Link key={c.t} href={c.h} className="eco-card" data-tilt>
                 <h3>{c.t}</h3>
                 <p>{c.p}</p>
                 <p className="small muted" style={{ margin: 0 }}>{c.d}</p>
@@ -365,14 +415,16 @@ export default async function Home() {
       <section className="section section--tight">
         <div className="wrap">
           <TenunBand />
-          <div className="cta-row">
-            <p className="display" style={{ fontSize: "clamp(1.5rem,1rem+2vw,2.25rem)", margin: 0 }}>
-              Dukung ARUTALA 2027 sebelum keberangkatan 7 Januari.
+          <div className="cta-row" data-reveal>
+            <p>
+              Dukung ARUTALA 2027 sebelum keberangkatan <em>7 Januari.</em>
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: ".6rem" }}>
-              <Link className="btn btn--dark" href="/sponsor#paket">
-                Jadi mitra
-              </Link>
+              <Magnet strength={0.16}>
+                <Link className="btn btn--primary" href="/sponsor#paket">
+                  Jadi mitra
+                </Link>
+              </Magnet>
               <a className="btn btn--ghost" href={`https://wa.me/${site.whatsapp}`} rel="noopener">
                 Hubungi panitia
               </a>
